@@ -125,9 +125,11 @@ article + article .kisi { background: #3f3f46; }
 .gecmis { margin-top: clamp(24px, 3.5vw, 44px); }
 .gecmis h3 { font-size: 24px; }
 .gecmis h3 a { text-decoration-color: var(--bag); }
-.gecmis > p, .takip { color: var(--soluk); max-width: 40em; }
+.gecmis > p, .takip p { color: var(--soluk); max-width: 40em; }
 .gecmis > p { margin-top: 6px; }
-.takip { margin-top: 32px; }
+.takip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
+.dugme svg { width: 22px; margin-right: 10px; fill: none; stroke: currentColor; stroke-width: 2; }
+.dugme .nokta { fill: currentColor; stroke: none; }
 .gonderiler { list-style: none; padding: 0; margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .gonderiler a { display: block; text-decoration: none; }
 .gonderiler img { display: block; width: 100%; height: auto; border-radius: 12px; }
