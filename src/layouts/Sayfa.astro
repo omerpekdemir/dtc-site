@@ -1,0 +1,83 @@
+---
+import Eposta from "@/components/Eposta.astro";
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-ext-400.css";
+import "@/styles/site.css";
+import Isaret from "@/components/Isaret.astro";
+import { AYARLAR } from "@/ayarlar";
+
+interface Props { baslik?: string; aciklama: string; indeksleme?: boolean }
+const { baslik, aciklama, indeksleme = true } = Astro.props;
+const tamBaslik = baslik ? `${baslik} · ${AYARLAR.ad}` : AYARLAR.ad;
+const sayfaAdresi = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const gorsel = Astro.site && new URL("/paylasim.png", Astro.site).href;
+const menu = [
+  ["/etkinlikler/", "Etkinlikler"],
+  ["/hackathon/", "Hackathon"],
+  ["/projeler/", "Projeler"],
+  ["/devfeed/", "DevFeed"],
+];
+const burada = (yol: string) => (Astro.url.pathname.startsWith(yol) ? "page" : undefined);
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tamBaslik}</title>
+    <meta name="description" content={aciklama} />
+    {!indeksleme && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={AYARLAR.ad} />
+    <meta property="og:title" content={tamBaslik} />
+    <meta property="og:description" content={aciklama} />
+    {gorsel && <meta property="og:image" content={gorsel} />}
+    {gorsel && <meta name="twitter:card" content="summary_large_image" />}
+    {sayfaAdresi && <link rel="canonical" href={sayfaAdresi} />}
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <header class="ust">
+      <a href="/" aria-label="Ana sayfa"><Isaret /></a>
+      <nav aria-label="Ana menü">
+        {menu.map(([yol, ad]) => <a href={yol} aria-current={burada(yol!)}>{ad}</a>)}
+        {AYARLAR.devfeedAdresi && <a class="dugme" href={AYARLAR.devfeedAdresi}>Giriş yap</a>}
+      </nav>
+    </header>
+    <main id="icerik"><slot /></main>
+    <footer class="alt">
+      <Isaret />
+      <p>{AYARLAR.ad}<br /><Eposta /></p>
+      <ul>
+        {menu.map(([yol, ad]) => <li><a href={yol}>{ad}</a></li>)}
+        <li><a href={AYARLAR.github}>GitHub</a></li>
+        {AYARLAR.sosyal.map((s) => <li><a href={s.adres}>{s.ad}</a></li>)}
+      </ul>
+    </footer>
+    <script>
+      // Site statik: yayından sonra biten etkinlikleri tarayıcı listeden düşürür
+      const simdi = Date.now();
+      const bitti = (el: HTMLElement) => Date.parse(el.dataset.bitis!) < simdi;
+      for (const liste of document.querySelectorAll<HTMLElement>(".takvim")) {
+        const satirlar = [...liste.querySelectorAll<HTMLElement>("li")];
+        satirlar.filter(bitti).forEach((s) => s.remove());
+        if (!liste.querySelector("li")) (liste.nextElementSibling as HTMLElement).hidden = false;
+      }
+      // Ana sayfadaki "sıradaki" alanı: bitmemiş ilk etkinlik görünür
+      const siradaki = [...document.querySelectorAll<HTMLElement>("[data-siradaki]")];
+      if (siradaki.length) {
+        const ilk = siradaki.find((s) => !s.dataset.bitis || !bitti(s));
+        siradaki.forEach((s) => (s.hidden = s !== ilk));
+      }
+      document.querySelectorAll<HTMLElement>("[data-bitince-gizle]").forEach((el) => {
+        if (bitti(el)) el.hidden = true;
+      });
+      document.querySelectorAll<HTMLElement>("[data-bitince-goster]").forEach((el) => {
+        if (bitti(el)) el.hidden = false;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+---
+import { AYARLAR } from "@/ayarlar";
+// Dar ekranda adres yalnızca @ işaretinden bölünür
+const [kisi, alan] = AYARLAR.eposta.split("@");
+---
+<a href={`mailto:${AYARLAR.eposta}`}>{kisi}<wbr />@{alan}</a>
