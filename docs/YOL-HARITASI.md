@@ -19,14 +19,14 @@ DevFeed'de üyelik, etkinlik sohbeti, akış, ilanlar, mesajlar ve moderasyon za
 - [x] 0.5 Örnek üye, sayı, sponsor ve etkinliklerin kaldırılması
 - [ ] AI Builders Meetup 2 için gün, yer ve konuşmacılar
 - [x] 0.6 Ölü bağlantıların kaldırılması
-- [ ] 0.6 Gerçek sosyal medya adreslerinin eklenmesi
+- [x] 0.6 Instagram hesabının eklenmesi
 - [x] 0.7 `npx create-dtc-hack` komutunun kaldırılması
 - [x] 0.8 Biten etkinliklerin listeden kendiliğinden düşmesi
 
 ## Faz 1 · Canlıya alma
 
 - [x] 1.1 404 sayfasının her adreste çalışması
-- [ ] 1.2 Netlify hesabı ve ilk yayın (ayar dosyası hazır)
+- [ ] 1.2 İlk yayın: şimdilik GitHub Pages, alan adı alınınca Netlify ya da Cloudflare
 - [ ] 1.3 `main` dalının korumaya alınması
 - [ ] 1.4 Eski GitHub Pages adresinin yeni siteye yönlendirilmesi
 - [x] 1.5 PNG paylaşım görseli, robots.txt, sitemap

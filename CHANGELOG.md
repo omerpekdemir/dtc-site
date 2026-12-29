@@ -1,5 +1,12 @@
 # Sürüm notları
 
+## 0.2.0 · 29 Aralık 2026
+
+- Ekip sayfası
+- Instagram bağlantısı, üst menüde topluluğun tam adı
+- Kampüs ve ücret bilgileri kaldırıldı, etkinlikler herkese açık olarak yazıldı
+- GitHub Pages yayını
+
 ## 0.1.0 · 29 Aralık 2026
 
 - Ana sayfa, etkinlikler, hackathon, projeler, DevFeed ve 404 sayfaları

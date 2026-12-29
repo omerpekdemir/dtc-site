@@ -44,6 +44,12 @@ kayit: https://...     # isteğe bağlı, yazılırsa "Kayıt ol" düğmesi çı
 
 Günü belli değilse `baslangic` ve `bitis` yerine `ay: 2027-02` yaz. Biten etkinlik listeden kendiliğinden düşer.
 
+## Yayın
+
+`main` dalına giden her değişiklik GitHub Pages'e kendiliğinden çıkar: https://omerpekdemir.github.io/dtc-site/
+
+Bunun için bir kez Settings > Pages > Source bölümünde "GitHub Actions" seçilmeli. Site alt klasörde durduğu için sayfa içi bağlantılar `yol("/ekip/")` ile yazılır.
+
 ## Sürümler
 
 `v0.1.0` biçiminde etiketlenir, değişiklikler [CHANGELOG.md](CHANGELOG.md) dosyasına yazılır.
