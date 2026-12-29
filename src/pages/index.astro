@@ -1,0 +1,76 @@
+---
+import Eposta from "@/components/Eposta.astro";
+import AkisOrnegi from "@/components/AkisOrnegi.astro";
+import Sayfa from "@/layouts/Sayfa.astro";
+import { AYARLAR } from "@/ayarlar";
+import { adres, biter, etkinlikleriGetir, gunYazisi, saatVeYer } from "@/lib/etkinlikler";
+
+const liste = await etkinlikleriGetir();
+const isler = [
+  ["Atölyeler", "Bir konuyu seçip birkaç saatte birlikte kuruyoruz: RAG, LoRA, YOLO, ajanlar."],
+  ["Hackathon", "Bir hafta sonunda proje çıkarıyoruz. Takımın yoksa orada buluruz."],
+  ["Makale okuma", "Makaleyi önceden okuyup geliyor, anlamadığımız yerleri konuşuyoruz."],
+  ["Kaggle", "Takım kurup yarışmalara birlikte giriyoruz."],
+];
+---
+<Sayfa aciklama="Kampüsün yapay zekâ ve yazılım topluluğu. Atölyeler, makale okumaları, meetup'lar ve hackathonlar.">
+  <section class="acilis">
+    <div class="soz">
+      <h1>Kod yazan insanlarla tanış, birlikte proje yap.</h1>
+      <p>
+        Kampüsün yapay zekâ ve yazılım topluluğuyuz. Yeni başlayan da geliyor, işi bu olan da.
+      </p>
+    </div>
+    <div class="dev-isaret">
+      <span aria-hidden="true">dtc</span>
+      <div class="imlec">
+        {liste.map((e, i) => (
+          <a data-siradaki data-bitis={biter(e.data).toISOString()} href={adres(e)} hidden={i > 0}>
+            <span>Sıradaki etkinlik</span>
+            <b>{e.data.baslik}</b>
+            <span>{[gunYazisi(e.data), ...saatVeYer(e.data)].map((s) => <Fragment>{s}<br /></Fragment>)}</span>
+          </a>
+        ))}
+        <a data-siradaki href="/devfeed/" hidden={liste.length > 0}>
+          <span>Yeni tarihler hazırlanıyor</span>
+          <b>Bu arada DevFeed'e bak</b>
+          <span>Topluluğun kendi uygulaması</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bant" aria-labelledby="isler">
+    <h2 id="isler">Neler yapıyoruz?</h2>
+    <dl class="satirlar">
+      {isler.map(([ad, metin]) => <div><dt>{ad}</dt><dd>{metin}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="bant ikili" aria-labelledby="devfeed">
+    <div>
+      <h2 id="devfeed">Kendi uygulamamızı yapıyoruz: DevFeed</h2>
+      <p>
+        Ne üzerinde çalıştığını paylaşman ve etkinlikte tanıştıklarınla haberleşmen için. Her
+        etkinliğin kendi sohbeti, bir de iş, staj ve proje arkadaşı ilanları olacak.
+      </p>
+      {!AYARLAR.devfeedAdresi && <p>Henüz açılmadı, geliştirmesi sürüyor.</p>}
+      <p><a class="dugme" href={AYARLAR.devfeedAdresi || "/devfeed/"}>{AYARLAR.devfeedAdresi ? "DevFeed'i aç" : "DevFeed'e bak"}</a></p>
+    </div>
+    <AkisOrnegi />
+  </section>
+
+  <section class="bolum" aria-labelledby="ilk">
+    <h2 id="ilk">Merak edilenler</h2>
+    <dl>
+      <div><dt>Ücretli mi?</dt><dd>Hayır. Üyelik, etkinlikler ve materyaller ücretsiz.</dd></div>
+      <div><dt>Başka okuldan katılabilir miyim?</dt><dd>Evet, etkinlikler herkese açık. Kampüse giriş için kayıtta kimlik bilgin istenebilir.</dd></div>
+      <div><dt>Hiç kod yazmadım, gelsem olur mu?</dt><dd>Olur. Takıldığın yerde yanındakine sorarsın.</dd></div>
+      <div><dt>Ekran kartım yok, sorun olur mu?</dt><dd>Olmaz. Google Colab'ın ücretsiz sürümü çoğu iş için yeter.</dd></div>
+    </dl>
+    <p class="destek">
+      Topluluğa mekân, konuşmacı, yemek ya da ödülle destek olmak istersen{" "}
+      <Eposta />{" "}adresine yaz.
+    </p>
+  </section>
+</Sayfa>

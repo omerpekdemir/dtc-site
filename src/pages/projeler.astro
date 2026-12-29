@@ -1,0 +1,31 @@
+---
+import Eposta from "@/components/Eposta.astro";
+import Sayfa from "@/layouts/Sayfa.astro";
+import { AYARLAR } from "@/ayarlar";
+const projeler = [
+  {
+    ad: "DevFeed",
+    metin: "Topluluğun uygulaması: akış, etkinlik sohbetleri, ilanlar ve mesajlar. Geliştirmesi sürüyor.",
+    teknoloji: "React Native, Expo, Supabase",
+    adres: AYARLAR.devfeedKodu,
+  },
+];
+---
+<Sayfa baslik="Projeler" aciklama="Topluluk üyelerinin birlikte geliştirdiği açık kaynak projeler.">
+  <section class="bant ilk">
+    <h1>Projeler</h1>
+    <ul class="projeler">
+      {projeler.map((p) => (
+        <li><a href={p.adres}><h2>{p.ad}</h2><p>{p.metin}</p><p class="yer">{p.teknoloji}<br />GitHub'da aç</p></a></li>
+      ))}
+    </ul>
+  </section>
+  <section class="bolum">
+    <h2>Seninki de burada dursun</h2>
+    <p class="genis">
+      Tek başına ya da toplulukla yaptığın bir proje varsa bağlantısını{" "}
+      <Eposta />{" "}adresine gönder. Büyük olması
+      gerekmiyor. Kodu açık olsun ve ne işe yaradığını iki cümleyle anlat.
+    </p>
+  </section>
+</Sayfa>

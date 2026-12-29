@@ -1,0 +1,49 @@
+---
+import Sayfa from "@/layouts/Sayfa.astro";
+import { adres, biter, etkinlikleriGetir, gunYazisi } from "@/lib/etkinlikler";
+
+const siradaki = (await etkinlikleriGetir()).find((e) => e.data.tur === "Hackathon");
+const konular = [
+  ["Kampüs asistanı", "Yemekhane, ders programı, kayıt. Öğrencinin gününü kolaylaştıran bir yardımcı."],
+  ["Görüntü ve sensör", "Kamera, mikrofon ya da bir Arduino. Topladığın veriyle çalışan bir proje yap."],
+  ["Erişilebilirlik", "Görme, işitme ya da hareket engeli olan biri için kampüste bir şeyi kolaylaştır."],
+];
+const akis = [
+  ["Cuma akşamı", "Açılış, konuların anlatılması, takımı olmayanların eşleşmesi. Kod o gece başlar."],
+  ["Cumartesi", "Mentorlar masaları tek tek dolaşır."],
+  ["Pazar", "Öğleden sonra son commit atılır, takımlar yaptıklarını gösterir."],
+];
+---
+<Sayfa baslik="Hackathon" aciklama="Topluluğun 48 saatlik hackathonu nasıl geçiyor: konular, akış ve kurallar.">
+  <article class="bant ilk detay">
+    <header><h1>Hackathon</h1></header>
+    <aside class:list={["bilgi", { sakin: !siradaki }]}>
+      {siradaki && (
+        <p data-bitince-gizle data-bitis={biter(siradaki.data).toISOString()}>
+          <b>{siradaki.data.baslik}</b><span>{gunYazisi(siradaki.data)}</span>
+          <a class="ince" href={adres(siradaki)}>Ayrıntılar</a>
+        </p>
+      )}
+      <p data-bitince-goster data-bitis={siradaki && biter(siradaki.data).toISOString()} hidden={!!siradaki}>
+        <b>Tarihi henüz belli değil</b><span>Kesinleşince <a href="/etkinlikler/">Etkinlikler</a> sayfasında duyuracağız.</span>
+      </p>
+    </aside>
+    <div class="metin">
+      <p class="ozet">Cuma akşamı başlıyoruz, pazar günü herkes projesini gösteriyor. Takımın ya da fikrin yoksa orada buluruz.</p>
+      <h2>Örnek konular</h2>
+      <dl class="konular">{konular.map(([ad, metin]) => <div><dt>{ad}</dt><dd>{metin}</dd></div>)}</dl>
+      <h2>Hafta sonu nasıl geçer?</h2>
+      <dl class="akis-listesi">{akis.map(([gun, metin]) => <div><dt>{gun}</dt><dd>{metin}</dd></div>)}</dl>
+      <h2>Kurallar</h2>
+      <ul>
+        <li>Takımlar iki ile dört kişi arasında.</li>
+        <li>Proje hackathon sırasında yazılır, önceden hazırlanmış proje getirme.</li>
+        <li>Açık kaynak kütüphane ve hazır model serbest, hangilerini kullandığını yaz.</li>
+        <li>Kodun herkese açık bir repoda ve açık kaynak lisansıyla dursun.</li>
+        <li>Demo dört dakika, sorular iki dakika. Slayt değil, projenin kendisini göster.</li>
+      </ul>
+      <h2>Yanına al</h2>
+      <p>Dizüstü bilgisayar, şarj aleti, GitHub hesabı ve öğrenci kimliği. Varsa uzatma kablosu da getir.</p>
+    </div>
+  </article>
+</Sayfa>

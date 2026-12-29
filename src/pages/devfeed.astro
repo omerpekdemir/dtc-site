@@ -1,0 +1,27 @@
+---
+import AkisOrnegi from "@/components/AkisOrnegi.astro";
+import Sayfa from "@/layouts/Sayfa.astro";
+import { AYARLAR } from "@/ayarlar";
+const ozellikler = [
+  ["Akış", "Gönderi, kod parçası ve fotoğraf paylaş. Yorum yap, beğen, sonra bakmak için kaydet."],
+  ["Etkinlikler", "Etkinlikte verilen kodla sohbete gir. Programı gör, konuşmacıya soru sor, bitince değerlendir."],
+  ["İlanlar", "İş, staj ya da proje arkadaşı ara. İlanı olana doğrudan yazabilirsin."],
+  ["Mesajlar", "Aynı etkinliğe katıldığın ve karşılıklı takipleştiğin kişilerle özel olarak yazış."],
+];
+---
+<Sayfa baslik="DevFeed" aciklama="Developer Tech Community'nin uygulaması: akış, etkinlik sohbetleri, ilanlar ve mesajlar.">
+  <section class="bant ilk ikili">
+    <div>
+      <h1>DevFeed</h1>
+      <p class="ozet">Topluluğun kendi uygulaması. Ne üzerinde çalıştığını paylaşman ve etkinlikte tanıştıklarınla haberleşmen için yapıyoruz.</p>
+      {AYARLAR.devfeedAdresi
+        ? <p><a class="dugme" href={AYARLAR.devfeedAdresi}>DevFeed'i aç</a></p>
+        : <p>Henüz açılmadı. Geliştirmeyi <a href={AYARLAR.devfeedKodu}>GitHub'da</a> izleyebilir, katkı verebilirsin.</p>}
+    </div>
+    <AkisOrnegi />
+  </section>
+  <section class="bolum">
+    <h2>İçinde ne var?</h2>
+    <dl>{ozellikler.map(([ad, metin]) => <div><dt>{ad}</dt><dd>{metin}</dd></div>)}</dl>
+  </section>
+</Sayfa>

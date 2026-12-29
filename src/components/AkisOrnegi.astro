@@ -1,0 +1,33 @@
+---
+// DevFeed akışının görünüşü. Kişiler ve gönderiler örnektir.
+---
+<figure class="akis">
+  <div role="img" aria-label="DevFeed akışından örnek iki gönderi: biri kod parçası paylaşıyor, diğeri proje arkadaşı arıyor.">
+    <div class="sekme"><b>Herkes</b><span>Takip</span><span>İlanlar</span></div>
+    <article>
+      <i class="kisi">D</i>
+      <div>
+        <p class="ad"><b>Deniz</b> @deniz_kod · 6dk</p>
+        <p>Sonsuz kaydırmada sayfa numarası yerine son gönderinin zamanını imleç yaptım. Tekrar eden satırlar bitti.</p>
+        <pre><span class="dil">TypeScript</span><code><em>const</em> feed = <u>useInfiniteQuery</u>({"{"}
+  queryKey: [<s>"feed"</s>],
+  initialPageParam: <em>null</em>,
+  getNextPageParam: (page) =>
+    page.<u>at</u>(-1)?.created_at,
+{"}"});</code></pre>
+        <p class="tepki">
+          <svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/></svg>3
+          <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0-6.9 12L4 20l4-1.1A8 8 0 1 0 12 4z"/></svg>2
+        </p>
+      </div>
+    </article>
+    <article>
+      <i class="kisi">K</i>
+      <div>
+        <p class="ad"><b>Kerem</b> @keremyazar · 41dk</p>
+        <p>Hackathon için tasarım bilen bir arkadaş arıyoruz. Üç kişiyiz, fikir hazır.</p>
+      </div>
+    </article>
+  </div>
+  <figcaption>Örnek gönderiler</figcaption>
+</figure>
