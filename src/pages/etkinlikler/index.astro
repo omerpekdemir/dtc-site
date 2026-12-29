@@ -1,0 +1,20 @@
+---
+import Eposta from "@/components/Eposta.astro";
+import Takvim from "@/components/Takvim.astro";
+import Sayfa from "@/layouts/Sayfa.astro";
+import { etkinlikleriGetir } from "@/lib/etkinlikler";
+const liste = await etkinlikleriGetir();
+---
+<Sayfa baslik="Etkinlikler" aciklama="Yaklaşan meetup'lar, atölyeler, makale okumaları ve hackathonlar.">
+  <section class="bant ilk">
+    <h1>Etkinlikler</h1>
+    <Takvim liste={liste} />
+  </section>
+  <section class="bolum">
+    <h2>Sen anlatmak ister misin?</h2>
+    <p class="genis">
+      Bildiğin bir konuda atölye yapmak, bir projeni göstermek ya da okunacak makale önermek için{" "}
+      <Eposta />{" "}adresine yaz.
+    </p>
+  </section>
+</Sayfa>

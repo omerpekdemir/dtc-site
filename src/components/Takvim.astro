@@ -1,0 +1,25 @@
+---
+import { adres, baslar, biter, saatVeYer, takvimYazisi, type Etkinlik } from "@/lib/etkinlikler";
+
+interface Props { liste: Etkinlik[] }
+const { liste } = Astro.props;
+---
+<ol class="takvim">
+  {liste.map((e) => {
+    const { buyuk, kucuk } = takvimYazisi(e.data);
+    return (
+      <li data-bitis={biter(e.data).toISOString()}>
+        <a href={adres(e)}>
+          <time datetime={e.data.ay ?? baslar(e.data).toISOString()}>
+            <b class:list={{ ay: !e.data.baslangic }}>{buyuk}</b><span>{kucuk.map((s) => <Fragment>{s}<br /></Fragment>)}</span>
+          </time>
+          <div><h2>{e.data.baslik}</h2><p>{e.data.ozet}</p></div>
+          <p class="yer">{saatVeYer(e.data).map((s) => <Fragment>{s}<br /></Fragment>)}</p>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+<p class="bos" hidden={liste.length > 0}>
+  Şu an açıklanmış bir tarih yok. Yeni etkinlikler kesinleşince burada olacak.
+</p>

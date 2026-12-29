@@ -1,0 +1,16 @@
+---
+import { biter, gunYazisi, saatVeYer, type Etkinlik } from "@/lib/etkinlikler";
+interface Props { etkinlik: Etkinlik }
+const { id, data } = Astro.props.etkinlik;
+const bitis = biter(data).toISOString();
+---
+<aside class="bilgi">
+  <p><b>{gunYazisi(data)}</b>{saatVeYer(data).map((s) => <span>{s}</span>)}</p>
+  {(data.kayit || data.baslangic) && (
+    <div data-bitince-gizle data-bitis={bitis}>
+      {data.kayit && <a class="dugme ters" href={data.kayit}>Kayıt ol</a>}
+      {data.baslangic && <a class="ince" href={`/takvim/${id}.ics`} download>Takvimime ekle</a>}
+    </div>
+  )}
+  <p data-bitince-goster data-bitis={bitis} hidden>Bu etkinlik sona erdi.</p>
+</aside>

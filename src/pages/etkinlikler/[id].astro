@@ -1,0 +1,24 @@
+---
+import { render } from "astro:content";
+import EtkinlikBilgisi from "@/components/EtkinlikBilgisi.astro";
+import Sayfa from "@/layouts/Sayfa.astro";
+import { etkinlikleriGetir, type Etkinlik } from "@/lib/etkinlikler";
+
+export async function getStaticPaths() {
+  const liste = await etkinlikleriGetir();
+  return liste.map((etkinlik) => ({ params: { id: etkinlik.id }, props: { etkinlik } }));
+}
+interface Props { etkinlik: Etkinlik }
+const { etkinlik } = Astro.props;
+const { Content } = await render(etkinlik);
+---
+<Sayfa baslik={etkinlik.data.baslik} aciklama={etkinlik.data.ozet}>
+  <article class="bant ilk detay">
+    <header>
+      <p><a href="/etkinlikler/">Etkinlikler</a> / {etkinlik.data.tur}</p>
+      <h1>{etkinlik.data.baslik}</h1>
+    </header>
+    <EtkinlikBilgisi etkinlik={etkinlik} />
+    <div class="metin"><p class="ozet">{etkinlik.data.ozet}</p><Content /></div>
+  </article>
+</Sayfa>
