@@ -42,7 +42,9 @@ kayit: https://...     # isteğe bağlı, yazılırsa "Kayıt ol" düğmesi çı
 ---
 ```
 
-Günü belli değilse `baslangic` ve `bitis` yerine `ay: 2027-02` yaz. Biten etkinlik listeden kendiliğinden düşer.
+Saati belli değilse `baslangic` ve `bitis` yerine `gun: 2027-02-03`, günü de belli değilse `ay: 2027-02` yaz.
+
+Biten etkinlik takvimden kendiliğinden düşer, sonraki yayında "Geçmiş etkinlikler" bölümüne geçer. Fotoğraf eklemek için görseli `src/assets` klasörüne koyup `gonderiler` alanını [ilk meetup'taki gibi](src/content/etkinlikler/ai-builders-meetup-1.md) doldur.
 
 ## Yayın
 

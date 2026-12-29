@@ -1,5 +1,10 @@
 # Sürüm notları
 
+## 0.3.0 · 29 Aralık 2026
+
+- Geçmiş etkinlikler bölümü ve AI Builders Meetup 1
+- Etkinlik fotoğrafları Instagram gönderilerine gidiyor
+
 ## 0.2.0 · 29 Aralık 2026
 
 - Ekip sayfası
