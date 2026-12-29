@@ -2,14 +2,33 @@
 import Eposta from "@/components/Eposta.astro";
 import Takvim from "@/components/Takvim.astro";
 import Sayfa from "@/layouts/Sayfa.astro";
-import { etkinlikleriGetir } from "@/lib/etkinlikler";
-const liste = await etkinlikleriGetir();
+import Gonderiler from "@/components/Gonderiler.astro";
+import { AYARLAR } from "@/ayarlar";
+import { adres, gecmisler, gunYazisi, yaklasanlar } from "@/lib/etkinlikler";
+const liste = await yaklasanlar();
+const gecmis = await gecmisler();
+const instagram = AYARLAR.sosyal[0]!.adres;
 ---
 <Sayfa baslik="Etkinlikler" aciklama="Yaklaşan meetup'lar, atölyeler, makale okumaları ve hackathonlar.">
   <section class="bant ilk">
     <h1>Etkinlikler</h1>
     <Takvim liste={liste} />
   </section>
+  {gecmis.length > 0 && (
+    <section class="bolum">
+      <h2>Geçmiş etkinlikler</h2>
+      {gecmis.map((e) => (
+        <article class="gecmis">
+          <h3><a href={adres(e)}>{e.data.baslik}</a></h3>
+          <p>{gunYazisi(e.data)}. {e.data.ozet}</p>
+          {e.data.gonderiler.length > 0 && <Gonderiler gonderiler={e.data.gonderiler} />}
+        </article>
+      ))}
+      <p class="takip">
+        Sıradakini kaçırmamak için bizi <a href={instagram}>Instagram'da takip et</a>.
+      </p>
+    </section>
+  )}
   <section class="bolum">
     <h2>Sen anlatmak ister misin?</h2>
     <p class="genis">

@@ -5,7 +5,7 @@ interface Props { etkinlik: Etkinlik }
 const { id, data } = Astro.props.etkinlik;
 const bitis = biter(data).toISOString();
 ---
-<aside class="bilgi">
+<aside class:list={["bilgi", { sakin: biter(data).getTime() < Date.now() }]}>
   <p><b>{gunYazisi(data)}</b>{saatVeYer(data).map((s) => <span>{s}</span>)}</p>
   {(data.kayit || data.baslangic) && (
     <div data-bitince-gizle data-bitis={bitis}>

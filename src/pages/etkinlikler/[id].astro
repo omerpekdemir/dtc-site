@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import Gonderiler from "@/components/Gonderiler.astro";
 import EtkinlikBilgisi from "@/components/EtkinlikBilgisi.astro";
 import Sayfa from "@/layouts/Sayfa.astro";
 import { yol } from "@/lib/yol";
@@ -21,5 +22,6 @@ const { Content } = await render(etkinlik);
     </header>
     <EtkinlikBilgisi etkinlik={etkinlik} />
     <div class="metin"><p class="ozet">{etkinlik.data.ozet}</p><Content /></div>
+    {etkinlik.data.gonderiler.length > 0 && <Gonderiler gonderiler={etkinlik.data.gonderiler} />}
   </article>
 </Sayfa>

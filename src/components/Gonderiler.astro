@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+import type { Etkinlik } from "@/lib/etkinlikler";
+
+interface Props { gonderiler: Etkinlik["data"]["gonderiler"] }
+---
+<ul class="gonderiler">
+  {Astro.props.gonderiler.map((g) => (
+    <li>
+      <a href={g.adres}>
+        <Image src={g.foto} alt={g.aciklama} widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, 580px" />
+        <span>Instagram'da gör</span>
+      </a>
+    </li>
+  ))}
+</ul>

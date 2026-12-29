@@ -10,7 +10,7 @@ const { liste } = Astro.props;
     return (
       <li data-bitis={biter(e.data).toISOString()}>
         <a href={adres(e)}>
-          <time datetime={e.data.ay ?? baslar(e.data).toISOString()}>
+          <time datetime={e.data.gun ?? e.data.ay ?? baslar(e.data).toISOString()}>
             <b class:list={{ ay: !e.data.baslangic }}>{buyuk}</b><span>{kucuk.map((s) => <Fragment>{s}<br /></Fragment>)}</span>
           </time>
           <div><h2>{e.data.baslik}</h2><p>{e.data.ozet}</p></div>

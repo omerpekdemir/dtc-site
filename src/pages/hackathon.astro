@@ -1,9 +1,9 @@
 ---
 import Sayfa from "@/layouts/Sayfa.astro";
 import { yol } from "@/lib/yol";
-import { adres, biter, etkinlikleriGetir, gunYazisi } from "@/lib/etkinlikler";
+import { adres, biter, yaklasanlar, gunYazisi } from "@/lib/etkinlikler";
 
-const siradaki = (await etkinlikleriGetir()).find((e) => e.data.tur === "Hackathon");
+const siradaki = (await yaklasanlar()).find((e) => e.data.tur === "Hackathon");
 const konular = [
   ["Günlük asistan", "Toplu taşıma, fatura, randevu. Herkesin uğraştığı bir işi kolaylaştır."],
   ["Görüntü ve sensör", "Kamera, mikrofon ya da bir Arduino. Topladığın veriyle çalışan bir proje yap."],

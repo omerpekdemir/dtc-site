@@ -4,9 +4,9 @@ import AkisOrnegi from "@/components/AkisOrnegi.astro";
 import Sayfa from "@/layouts/Sayfa.astro";
 import { AYARLAR } from "@/ayarlar";
 import { yol } from "@/lib/yol";
-import { adres, biter, etkinlikleriGetir, gunYazisi, saatVeYer } from "@/lib/etkinlikler";
+import { adres, biter, yaklasanlar, gunYazisi, saatVeYer } from "@/lib/etkinlikler";
 
-const liste = await etkinlikleriGetir();
+const liste = await yaklasanlar();
 const isler = [
   ["Atölyeler", "Bir konuyu seçip birkaç saatte birlikte kuruyoruz: RAG, LoRA, YOLO, ajanlar."],
   ["Hackathon", "Bir hafta sonunda proje çıkarıyoruz. Takımın yoksa orada buluruz."],
