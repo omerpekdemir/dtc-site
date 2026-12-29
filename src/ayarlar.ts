@@ -7,5 +7,5 @@ export const AYARLAR = {
   // DevFeed yayına girince adresi buraya yazılır; "Giriş yap" düğmesi o zaman çıkar
   devfeedAdresi: "",
   devfeedKodu: "https://github.com/developertechcommunity/devfeed",
-  sosyal: [] as { ad: string; adres: string }[],
+  sosyal: [{ ad: "Instagram", adres: "https://www.instagram.com/developertechcommunity" }],
 };

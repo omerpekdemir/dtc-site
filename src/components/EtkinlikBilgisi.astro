@@ -1,4 +1,5 @@
 ---
+import { yol } from "@/lib/yol";
 import { biter, gunYazisi, saatVeYer, type Etkinlik } from "@/lib/etkinlikler";
 interface Props { etkinlik: Etkinlik }
 const { id, data } = Astro.props.etkinlik;
@@ -9,7 +10,7 @@ const bitis = biter(data).toISOString();
   {(data.kayit || data.baslangic) && (
     <div data-bitince-gizle data-bitis={bitis}>
       {data.kayit && <a class="dugme ters" href={data.kayit}>Kayıt ol</a>}
-      {data.baslangic && <a class="ince" href={`/takvim/${id}.ics`} download>Takvimime ekle</a>}
+      {data.baslangic && <a class="ince" href={yol(`/takvim/${id}.ics`)} download>Takvimime ekle</a>}
     </div>
   )}
   <p data-bitince-goster data-bitis={bitis} hidden>Bu etkinlik sona erdi.</p>

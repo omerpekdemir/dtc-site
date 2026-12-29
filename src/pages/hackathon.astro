@@ -1,12 +1,13 @@
 ---
 import Sayfa from "@/layouts/Sayfa.astro";
+import { yol } from "@/lib/yol";
 import { adres, biter, etkinlikleriGetir, gunYazisi } from "@/lib/etkinlikler";
 
 const siradaki = (await etkinlikleriGetir()).find((e) => e.data.tur === "Hackathon");
 const konular = [
-  ["Kampüs asistanı", "Yemekhane, ders programı, kayıt. Öğrencinin gününü kolaylaştıran bir yardımcı."],
+  ["Günlük asistan", "Toplu taşıma, fatura, randevu. Herkesin uğraştığı bir işi kolaylaştır."],
   ["Görüntü ve sensör", "Kamera, mikrofon ya da bir Arduino. Topladığın veriyle çalışan bir proje yap."],
-  ["Erişilebilirlik", "Görme, işitme ya da hareket engeli olan biri için kampüste bir şeyi kolaylaştır."],
+  ["Erişilebilirlik", "Görme, işitme ya da hareket engeli olanların günlük bir sorununu çöz."],
 ];
 const akis = [
   ["Cuma akşamı", "Açılış, konuların anlatılması, takımı olmayanların eşleşmesi. Kod o gece başlar."],
@@ -25,7 +26,7 @@ const akis = [
         </p>
       )}
       <p data-bitince-goster data-bitis={siradaki && biter(siradaki.data).toISOString()} hidden={!!siradaki}>
-        <b>Tarihi henüz belli değil</b><span>Kesinleşince <a href="/etkinlikler/">Etkinlikler</a> sayfasında duyuracağız.</span>
+        <b>Tarihi henüz belli değil</b><span>Kesinleşince <a href={yol("/etkinlikler/")}>Etkinlikler</a> sayfasında duyuracağız.</span>
       </p>
     </aside>
     <div class="metin">
@@ -43,7 +44,7 @@ const akis = [
         <li>Demo dört dakika, sorular iki dakika. Slayt değil, projenin kendisini göster.</li>
       </ul>
       <h2>Yanına al</h2>
-      <p>Dizüstü bilgisayar, şarj aleti, GitHub hesabı ve öğrenci kimliği. Varsa uzatma kablosu da getir.</p>
+      <p>Dizüstü bilgisayar, şarj aleti ve GitHub hesabı. Varsa uzatma kablosu da getir.</p>
     </div>
   </article>
 </Sayfa>

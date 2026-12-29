@@ -3,6 +3,7 @@ import Eposta from "@/components/Eposta.astro";
 import AkisOrnegi from "@/components/AkisOrnegi.astro";
 import Sayfa from "@/layouts/Sayfa.astro";
 import { AYARLAR } from "@/ayarlar";
+import { yol } from "@/lib/yol";
 import { adres, biter, etkinlikleriGetir, gunYazisi, saatVeYer } from "@/lib/etkinlikler";
 
 const liste = await etkinlikleriGetir();
@@ -13,12 +14,12 @@ const isler = [
   ["Kaggle", "Takım kurup yarışmalara birlikte giriyoruz."],
 ];
 ---
-<Sayfa aciklama="Kampüsün yapay zekâ ve yazılım topluluğu. Atölyeler, makale okumaları, meetup'lar ve hackathonlar.">
+<Sayfa aciklama="Bağımsız yazılım ve yapay zekâ topluluğu. Herkese açık atölyeler, makale okumaları, meetup'lar ve hackathonlar.">
   <section class="acilis">
     <div class="soz">
       <h1>Kod yazan insanlarla tanış, birlikte proje yap.</h1>
       <p>
-        Kampüsün yapay zekâ ve yazılım topluluğuyuz. Yeni başlayan da geliyor, işi bu olan da.
+        Bağımsız bir yazılım ve yapay zekâ topluluğuyuz. Etkinliklerimiz herkese açık.
       </p>
     </div>
     <div class="dev-isaret">
@@ -31,7 +32,7 @@ const isler = [
             <span>{[gunYazisi(e.data), ...saatVeYer(e.data)].map((s) => <Fragment>{s}<br /></Fragment>)}</span>
           </a>
         ))}
-        <a data-siradaki href="/devfeed/" hidden={liste.length > 0}>
+        <a data-siradaki href={yol("/devfeed/")} hidden={liste.length > 0}>
           <span>Yeni tarihler hazırlanıyor</span>
           <b>Bu arada DevFeed'e bak</b>
           <span>Topluluğun kendi uygulaması</span>
@@ -43,7 +44,7 @@ const isler = [
   <section class="bant" aria-labelledby="isler">
     <h2 id="isler">Neler yapıyoruz?</h2>
     <dl class="satirlar">
-      {isler.map(([ad, metin]) => <div><dt>{ad}</dt><dd>{metin}</dd></div>)}
+      {isler.map(([ad, metin]) => <div><dt>{ad === "Hackathon" ? <a href={yol("/hackathon/")}>{ad}</a> : ad}</dt><dd>{metin}</dd></div>)}
     </dl>
   </section>
 
@@ -55,7 +56,7 @@ const isler = [
         etkinliğin kendi sohbeti, bir de iş, staj ve proje arkadaşı ilanları olacak.
       </p>
       {!AYARLAR.devfeedAdresi && <p>Henüz açılmadı, geliştirmesi sürüyor.</p>}
-      <p><a class="dugme" href={AYARLAR.devfeedAdresi || "/devfeed/"}>{AYARLAR.devfeedAdresi ? "DevFeed'i aç" : "DevFeed'e bak"}</a></p>
+      <p><a class="dugme" href={AYARLAR.devfeedAdresi || yol("/devfeed/")}>{AYARLAR.devfeedAdresi ? "DevFeed'i aç" : "DevFeed'e bak"}</a></p>
     </div>
     <AkisOrnegi />
   </section>
@@ -63,10 +64,10 @@ const isler = [
   <section class="bolum" aria-labelledby="ilk">
     <h2 id="ilk">Merak edilenler</h2>
     <dl>
-      <div><dt>Ücretli mi?</dt><dd>Hayır. Üyelik, etkinlikler ve materyaller ücretsiz.</dd></div>
-      <div><dt>Başka okuldan katılabilir miyim?</dt><dd>Evet, etkinlikler herkese açık. Kampüse giriş için kayıtta kimlik bilgin istenebilir.</dd></div>
+      <div><dt>Kimler katılabilir?</dt><dd>Herkes. Öğrenci olman ya da yazılımda çalışman gerekmiyor.</dd></div>
+      <div><dt>Etkinliklerden nasıl haberim olur?</dt><dd>Tarihler burada ve <a href={AYARLAR.sosyal[0]!.adres}>Instagram</a> hesabımızda duyurulur.</dd></div>
       <div><dt>Hiç kod yazmadım, gelsem olur mu?</dt><dd>Olur. Takıldığın yerde yanındakine sorarsın.</dd></div>
-      <div><dt>Ekran kartım yok, sorun olur mu?</dt><dd>Olmaz. Google Colab'ın ücretsiz sürümü çoğu iş için yeter.</dd></div>
+      <div><dt>Ekran kartım yok, sorun olur mu?</dt><dd>Olmaz. Google Colab çoğu iş için yeter.</dd></div>
     </dl>
     <p class="destek">
       Topluluğa mekân, konuşmacı, yemek ya da ödülle destek olmak istersen{" "}

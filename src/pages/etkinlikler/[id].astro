@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import EtkinlikBilgisi from "@/components/EtkinlikBilgisi.astro";
 import Sayfa from "@/layouts/Sayfa.astro";
+import { yol } from "@/lib/yol";
 import { etkinlikleriGetir, type Etkinlik } from "@/lib/etkinlikler";
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ const { Content } = await render(etkinlik);
 <Sayfa baslik={etkinlik.data.baslik} aciklama={etkinlik.data.ozet}>
   <article class="bant ilk detay">
     <header>
-      <p><a href="/etkinlikler/">Etkinlikler</a> / {etkinlik.data.tur}</p>
+      <p><a href={yol("/etkinlikler/")}>Etkinlikler</a> / {etkinlik.data.tur}</p>
       <h1>{etkinlik.data.baslik}</h1>
     </header>
     <EtkinlikBilgisi etkinlik={etkinlik} />

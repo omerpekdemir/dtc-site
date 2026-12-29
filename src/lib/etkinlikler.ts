@@ -1,5 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
+import { yol } from "@/lib/yol";
+
 export type Etkinlik = CollectionEntry<"etkinlikler">;
 type Veri = Etkinlik["data"];
 
@@ -46,4 +48,4 @@ export function saatVeYer(e: Veri): string[] {
   return [saatler, e.yer ?? "Yeri yakında açıklanacak"];
 }
 
-export const adres = (e: Etkinlik) => `/etkinlikler/${e.id}/`;
+export const adres = (e: Etkinlik) => yol(`/etkinlikler/${e.id}/`);

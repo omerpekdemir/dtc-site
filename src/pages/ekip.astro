@@ -1,0 +1,30 @@
+---
+import Sayfa from "@/layouts/Sayfa.astro";
+
+const ekip = [
+  { gorev: "Topluluk Başkanı", kisiler: ["Esra Kelleci"] },
+  {
+    gorev: "Yönetim Kurulu",
+    kisiler: [
+      "Aysun Küççük",
+      "Duru",
+      "Emine Kurucu",
+      "Halil Şahin",
+      "Nurşen Akay",
+      "Ömer Faruk Pekdemir",
+      "Selen",
+      "Selin Kaya",
+    ],
+  },
+];
+---
+<Sayfa baslik="Ekip" aciklama="Developer Tech Community'nin başkanı ve yönetim kurulu.">
+  <section class="bant ilk">
+    <h1>Ekip</h1>
+    <dl class="satirlar ekip">
+      {ekip.map(({ gorev, kisiler }) => (
+        <div><dt>{gorev}</dt>{kisiler.map((ad) => <dd>{ad}</dd>)}</div>
+      ))}
+    </dl>
+  </section>
+</Sayfa>

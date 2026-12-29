@@ -6,19 +6,22 @@ import "@fontsource/jetbrains-mono/latin-ext-400.css";
 import "@/styles/site.css";
 import Isaret from "@/components/Isaret.astro";
 import { AYARLAR } from "@/ayarlar";
+import { yol } from "@/lib/yol";
 
 interface Props { baslik?: string; aciklama: string; indeksleme?: boolean }
 const { baslik, aciklama, indeksleme = true } = Astro.props;
 const tamBaslik = baslik ? `${baslik} · ${AYARLAR.ad}` : AYARLAR.ad;
 const sayfaAdresi = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
-const gorsel = Astro.site && new URL("/paylasim.png", Astro.site).href;
+const gorsel = Astro.site && new URL(yol("/paylasim.png"), Astro.site).href;
 const menu = [
-  ["/etkinlikler/", "Etkinlikler"],
-  ["/hackathon/", "Hackathon"],
-  ["/projeler/", "Projeler"],
-  ["/devfeed/", "DevFeed"],
+  { ad: "Etkinlikler", adres: yol("/etkinlikler/") },
+  // Telefonda üst menüye sığmıyor; ana sayfada ve sayfa altında bağlantısı var
+  { ad: "Hackathon", adres: yol("/hackathon/"), genisEkran: true },
+  { ad: "Projeler", adres: yol("/projeler/") },
+  { ad: "DevFeed", adres: yol("/devfeed/") },
+  { ad: "Ekip", adres: yol("/ekip/") },
 ];
-const burada = (yol: string) => (Astro.url.pathname.startsWith(yol) ? "page" : undefined);
+const burada = (adres: string) => (Astro.url.pathname.startsWith(adres) ? "page" : undefined);
 ---
 <!doctype html>
 <html lang="tr">
@@ -36,14 +39,14 @@ const burada = (yol: string) => (Astro.url.pathname.startsWith(yol) ? "page" : u
     {gorsel && <meta name="twitter:card" content="summary_large_image" />}
     {sayfaAdresi && <link rel="canonical" href={sayfaAdresi} />}
     <meta name="theme-color" content="#09090b" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={yol("/favicon.svg")} type="image/svg+xml" />
   </head>
   <body>
     <a class="atla" href="#icerik">İçeriğe geç</a>
     <header class="ust">
-      <a href="/" aria-label="Ana sayfa"><Isaret /></a>
+      <a class="ad-logo" href={yol("/")}><Isaret /><span>{AYARLAR.ad}</span></a>
       <nav aria-label="Ana menü">
-        {menu.map(([yol, ad]) => <a href={yol} aria-current={burada(yol!)}>{ad}</a>)}
+        {menu.map((m) => <a href={m.adres} class:list={{ "dar-gizle": m.genisEkran }} aria-current={burada(m.adres)}>{m.ad}</a>)}
         {AYARLAR.devfeedAdresi && <a class="dugme" href={AYARLAR.devfeedAdresi}>Giriş yap</a>}
       </nav>
     </header>
@@ -52,7 +55,7 @@ const burada = (yol: string) => (Astro.url.pathname.startsWith(yol) ? "page" : u
       <Isaret />
       <p>{AYARLAR.ad}<br /><Eposta /></p>
       <ul>
-        {menu.map(([yol, ad]) => <li><a href={yol}>{ad}</a></li>)}
+        {menu.map((m) => <li><a href={m.adres}>{m.ad}</a></li>)}
         <li><a href={AYARLAR.github}>GitHub</a></li>
         {AYARLAR.sosyal.map((s) => <li><a href={s.adres}>{s.ad}</a></li>)}
       </ul>
