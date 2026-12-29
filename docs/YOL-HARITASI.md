@@ -26,7 +26,7 @@ DevFeed'de üyelik, etkinlik sohbeti, akış, ilanlar, mesajlar ve moderasyon za
 ## Faz 1 · Canlıya alma
 
 - [x] 1.1 404 sayfasının her adreste çalışması
-- [ ] 1.2 İlk yayın: şimdilik GitHub Pages, alan adı alınınca Netlify ya da Cloudflare
+- [x] 1.2 İlk yayın: GitHub Pages (alan adı alınınca Netlify ya da Cloudflare)
 - [ ] 1.3 `main` dalının korumaya alınması
 - [ ] 1.4 Eski GitHub Pages adresinin yeni siteye yönlendirilmesi
 - [x] 1.5 PNG paylaşım görseli, robots.txt, sitemap

@@ -10,38 +10,29 @@ permissions:
 concurrency:
   group: yayin
 jobs:
-  yayin:
+  hazirla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci && npm run kontrol
+        env:
+          SITE_ADRESI: ${{ steps.pages.outputs.origin }}
+          TEMEL_YOL: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  yayinla:
+    needs: hazirla
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.yayin.outputs.page_url }}
     steps:
-      - name: Pages açık mı?
-        id: durum
-        run: echo "acik=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - if: steps.durum.outputs.acik != 'true'
-        run: echo "::notice::Pages kapalı, yayın atlandı. Settings > Pages > Source > GitHub Actions seçilmeli."
-      - if: steps.durum.outputs.acik == 'true'
-        uses: actions/checkout@v7
-      - if: steps.durum.outputs.acik == 'true'
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - if: steps.durum.outputs.acik == 'true'
-        id: pages
-        uses: actions/configure-pages@v6
-      - if: steps.durum.outputs.acik == 'true'
-        run: npm ci && npm run kontrol
-        env:
-          SITE_ADRESI: ${{ steps.pages.outputs.origin }}
-          TEMEL_YOL: ${{ steps.pages.outputs.base_path }}
-      - if: steps.durum.outputs.acik == 'true'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-      - if: steps.durum.outputs.acik == 'true'
-        id: yayin
+      - id: yayin
         uses: actions/deploy-pages@v5
